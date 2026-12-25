@@ -5,6 +5,7 @@ export default defineConfig({
   base: process.env.PAGES_BASE || "/",
   plugins: [react()],
   optimizeDeps: {
+    entries: ["src/**/*.{ts,tsx,js,jsx}"],
     include: ["three165"],
   },
   build: {
