@@ -1,4 +1,4 @@
-import * as THREE from "three165";
+import * as THREE from "three";
 
 export const WARP_FIELD_VARIANTS = ["streaks", "letters", "keycaps", "hyperspace"] as const;
 export type WarpFieldVariant = (typeof WARP_FIELD_VARIANTS)[number];
