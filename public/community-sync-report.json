@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "generatedAt": "2026-11-17T11:18:11.299126+00:00",
   "sourceCommit": "6b65f2dbec22ac58c56474f028aec5590e62d3c9",
-  "communityParents": 52,
-  "communityRoutes": 113,
+  "communityParents": 53,
+  "communityRoutes": 114,
   "communityVariants": 166,
   "excludedProParents": 108,
   "excludedBetaParents": 23,
@@ -1252,6 +1252,12 @@
     },
     {
       "id": "vanta-rift-landing-page",
+      "variantIds": [],
+      "controlKeys": [],
+      "variantControlKeys": {}
+    },
+    {
+      "id": "sublevel-studio-landing-page",
       "variantIds": [],
       "controlKeys": [],
       "variantControlKeys": {}
