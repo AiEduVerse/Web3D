@@ -9,6 +9,7 @@ import { ShaderDocumentation } from "./components/ShaderDocumentation";
 import { Sidebar } from "./components/Sidebar";
 import { ThemeButtons } from "./components/ThemeButtons";
 import { UpgradeLink } from "./components/UpgradeLink";
+import { PortalLinks } from "./components/PortalLinks";
 import { MenuIcon } from "./components/icons";
 import type { ReadyShader } from "./data/shaders";
 import { getReadyShader, READY_SHADERS, VISIBLE_READY_SHADERS } from "./data/publicShaders";
@@ -340,6 +341,7 @@ function ThreeUIApp() {
         <div className="topbar-actions">
           <UpgradeLink compact />
           <ThemeButtons compact mode={theme} palette={activePalette} onChange={selectTheme} />
+          <PortalLinks />
         </div>
       </header>
       <div className="app">

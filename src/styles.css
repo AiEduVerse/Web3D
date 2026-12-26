@@ -651,6 +651,35 @@ svg {
   gap: 6px;
 }
 
+.portal-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.portal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--r-sm);
+  border: 0.5px solid var(--border);
+  background: var(--tint);
+  color: var(--foreground-muted);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 16px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.portal-link:hover {
+  border-color: color-mix(in oklab, var(--foreground) 24%, var(--border));
+  background: var(--hover);
+  color: var(--foreground);
+}
+
 .account-signin,
 .account-summary {
   display: flex;
