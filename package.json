@@ -4,35 +4,7 @@
   "description": "Open-source React components and interactive templates from ThreeUI Community.",
   "license": "MIT",
   "type": "module",
-  "main": "./lib-dist/index.js",
-  "module": "./lib-dist/index.js",
-  "types": "./lib-dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./lib-dist/index.d.ts",
-      "import": "./lib-dist/index.js",
-      "default": "./lib-dist/index.js"
-    },
-    "./style.css": "./lib-dist/style.css",
-    "./components/*": {
-      "types": "./lib-dist/package-components/*.d.ts",
-      "import": "./lib-dist/package-components/*.js",
-      "default": "./lib-dist/package-components/*.js"
-    },
-    "./assets/*": "./lib-dist/assets/*",
-    "./package.json": "./package.json"
-  },
-  "files": [
-    "lib-dist",
-    "LICENSE",
-    "ASSET-LICENSES.md",
-    "FONT-LICENSES.md",
-    "THIRD_PARTY_NOTICES.md",
-    "README.md"
-  ],
-  "sideEffects": [
-    "**/*.css"
-  ],
+  "private": true,
   "repository": {
     "type": "git",
     "url": "git+https://github.com/MengTo/threeui.git"
@@ -41,22 +13,14 @@
   "bugs": {
     "url": "https://github.com/MengTo/threeui/issues"
   },
-  "publishConfig": {
-    "access": "public",
-    "provenance": true
-  },
   "scripts": {
     "dev": "vite",
     "sync:community": "node scripts/sync-community-from-main.mjs",
-    "generate:lib": "node scripts/generate-library-entry.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node --test scripts/community-sanitizers.test.mjs scripts/public-boundary.test.mjs scripts/library-package.test.mjs scripts/prepare-community-release.test.mjs packages/cli/test/*.test.mjs",
     "audit:public": "node scripts/audit-public.mjs",
     "build:site": "npm run typecheck && npm run audit:public && vite build && node scripts/audit-build.mjs",
-    "build:lib": "npm run generate:lib && vite build --config vite.lib.config.js && tsc -p tsconfig.lib.json && node scripts/copy-library-assets.mjs",
     "build": "npm run test && npm run build:site",
-    "prepack": "npm run test && npm run audit:public && npm run build:lib",
-    "smoke:package": "node scripts/package-install-smoke.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
