@@ -1,4 +1,4 @@
 declare module "three165" {
-  const THREE: typeof import("three");
+  import * as THREE from "three";
   export = THREE;
 }

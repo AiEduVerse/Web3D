@@ -60,7 +60,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "three165": "npm:three@0.165.0"
+    "three165": "npm:three@0.187.0"
   },
   "peerDependencies": {
     "react": ">=18 <20",
