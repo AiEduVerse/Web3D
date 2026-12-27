@@ -63,9 +63,9 @@ const publicAdapterFiles = [
 ];
 
 const publicRuntimeFiles = [
-  "public/japanese-tower.html",
-  "public/threeui-mark.svg",
-  "public/robots.txt",
+  "public/showcase/japanese-tower.html",
+  "public/showcase/threeui-mark.svg",
+  "public/showcase/robots.txt",
 ];
 
 const generatedRendererPaths = new Set([
@@ -528,7 +528,7 @@ function withoutSyncMetadata(value) {
 function hasProjectChangesOutsideSyncReport() {
   const status = execFileSync(
     "git",
-    ["-C", projectRoot, "status", "--porcelain=v1", "--untracked-files=all", "--", ".", ":(exclude)public/community-sync-report.json"],
+    ["-C", projectRoot, "status", "--porcelain=v1", "--untracked-files=all", "--", ".", ":(exclude)public/showcase/community-sync-report.json"],
     { encoding: "utf8" },
   );
   return status.trim().length > 0;
@@ -536,8 +536,8 @@ function hasProjectChangesOutsideSyncReport() {
 
 const inventory = JSON.parse(await readFile(sourceInventoryPath, "utf8"));
 const registryById = new Map(inventory.components.map((component) => [String(component.id), component]));
-const previousSourceRegistry = await readJsonIfPresent(join(projectRoot, "public", "source-code.json"));
-const previousSyncReport = await readJsonIfPresent(join(projectRoot, "public", "community-sync-report.json"));
+const previousSourceRegistry = await readJsonIfPresent(join(projectRoot, "public", "showcase", "source-code.json"));
+const previousSyncReport = await readJsonIfPresent(join(projectRoot, "public", "showcase", "community-sync-report.json"));
 
 const vite = await createServer({ root: sourceRoot, server: { middlewareMode: true }, appType: "custom", logLevel: "silent" });
 let shaderModule;
@@ -566,14 +566,14 @@ for (const path of publicAdapterFiles) {
 }
 
 await rm(join(projectRoot, "src"), { recursive: true, force: true });
-await rm(join(projectRoot, "public"), { recursive: true, force: true });
+await rm(join(projectRoot, "public", "showcase"), { recursive: true, force: true });
 await mkdir(join(projectRoot, "src", "data"), { recursive: true });
-await mkdir(join(projectRoot, "public"), { recursive: true });
+await mkdir(join(projectRoot, "public", "showcase"), { recursive: true });
 
 for (const path of shellFiles) await copyFromSource(path);
 for (const [path, contents] of publicAdapters) await writeGenerated(path, contents);
 for (const path of publicRuntimeFiles) await copyFromSource(path);
-if (freeIds.has("hypnotic-loops")) await copyFromSource("public/hypnotic-loops.html");
+if (freeIds.has("hypnotic-loops")) await copyFromSource("public/showcase/hypnotic-loops.html");
 
 const componentPaths = new Set();
 const assetPaths = new Set();
@@ -636,7 +636,7 @@ await writeGenerated("src/shaders/temple-night/TempleNightScene.tsx", generateTe
 await writeGenerated("src/shaders/sylva-living-world/SylvaLivingWorldScene.tsx", generateSylvaLivingWorldModule());
 
 const sparkHtml = sanitizeSparkBadgeHtml(await readFile(join(sourceRoot, "public", "spark-badge.html"), "utf8"));
-await writeFile(join(projectRoot, "public", "spark-badge.html"), sparkHtml);
+await writeFile(join(projectRoot, "public", "showcase", "spark-badge.html"), sparkHtml);
 
 const skillById = new Map(visibleFreeShaders.map((shader) => {
   const publicShader = sanitizeMetadata(shader, freeIds, shaderModule.getShaderAccess);
@@ -691,7 +691,7 @@ const sourceRegistry = { schemaVersion: 1, generatedAt: new Date().toISOString()
 if (previousSourceRegistry && JSON.stringify(withoutGeneratedAt(previousSourceRegistry)) === JSON.stringify(withoutGeneratedAt(sourceRegistry))) {
   sourceRegistry.generatedAt = previousSourceRegistry.generatedAt;
 }
-await writeFile(join(projectRoot, "public", "source-code.json"), `${JSON.stringify(sourceRegistry, null, 2)}\n`);
+await writeFile(join(projectRoot, "public", "showcase", "source-code.json"), `${JSON.stringify(sourceRegistry, null, 2)}\n`);
 
 const syncReport = {
   schemaVersion: 1,
@@ -724,6 +724,6 @@ if (
   syncReport.generatedAt = previousSyncReport.generatedAt;
   syncReport.sourceCommit = previousSyncReport.sourceCommit;
 }
-await writeFile(join(projectRoot, "public", "community-sync-report.json"), `${JSON.stringify(syncReport, null, 2)}\n`);
+await writeFile(join(projectRoot, "public", "showcase", "community-sync-report.json"), `${JSON.stringify(syncReport, null, 2)}\n`);
 
 console.log(`Synced ${syncReport.communityParents} Community parents, ${syncReport.communityRoutes} routes, and ${syncReport.communityVariants} free variants from the main project.`);

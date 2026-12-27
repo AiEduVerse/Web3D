@@ -1,6 +1,9 @@
 import { catalogSlug } from "./catalogPresentation.js";
 
-export const APP_BASE = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
+const rawBase = import.meta.env.BASE_URL || "/";
+export const APP_BASE = (typeof window === "undefined"
+  ? rawBase
+  : new URL(rawBase, window.location.href).pathname).replace(/\/$/, "");
 
 export function appHref(path) {
   return `${APP_BASE}${path.startsWith("/") ? path : `/${path}`}`;
@@ -15,6 +18,7 @@ export function stripAppBase(pathname) {
 }
 
 export const STATIC_ROUTE_PATHS = {
+  lab: "/lab",
   browse: "/browse",
   designcodeClaim: "/claim/designcode",
   installation: "/installation",
@@ -32,6 +36,7 @@ export const LEGAL_ROUTE_PATHS = {
 export const OAUTH_CONSENT_PATH = "/oauth/consent";
 export const AFFILIATES_ROUTE_PATH = "/affiliates";
 export const TAG_ROUTE_PREFIX = "/browse/tag";
+export const PREVIEW_ROUTE_PREFIX = "/preview";
 
 export function categoryRouteSegment(category) {
   return category
@@ -171,6 +176,7 @@ export function resolveAppRoute(locationLike, catalog) {
   if (pathname === "/" || pathname === STATIC_ROUTE_PATHS.browse) {
     return { ...staticRoute("browse"), legacy: pathname === "/" };
   }
+  if (pathname === STATIC_ROUTE_PATHS.lab) return staticRoute("lab");
   if (pathname === STATIC_ROUTE_PATHS.installation) return staticRoute("installation");
   if (pathname === STATIC_ROUTE_PATHS.mcp) return staticRoute("mcp");
   if (pathname === STATIC_ROUTE_PATHS.pricing) return staticRoute("pricing");
@@ -185,6 +191,9 @@ export function resolveAppRoute(locationLike, catalog) {
   if (pathname === OAUTH_CONSENT_PATH) return { page: "oauth-consent", canonicalPath: OAUTH_CONSENT_PATH };
 
   const segments = pathname.slice(1).split("/").map(decodePathSegment);
+  if (segments.length === 2 && `/${segments[0]}` === PREVIEW_ROUTE_PREFIX && segments[1]) {
+    return { page: "preview", previewId: segments[1], canonicalPath: pathname };
+  }
   if (segments.length === 1) {
     const browseCategory = catalog.find((shader) => categoryRouteSegment(shader.category) === segments[0])?.category;
     if (browseCategory) {

@@ -5,7 +5,10 @@ import { BESTSELLERS_TYPOGRAPHY, COMPLETE_SHELF_TYPOGRAPHY, KAGE_TYPOGRAPHY, SYL
 export type LandingPageFrameProps = { className?: string; sourceUrl: string; srcDoc?: string; style?: CSSProperties; title: string; customization?: LandingPageCustomization };
 export type LandingPageProps = Omit<LandingPageFrameProps, "sourceUrl" | "title" | "customization">;
 const FRAME_SANDBOX = "allow-downloads allow-forms allow-modals allow-popups allow-same-origin allow-scripts";
-const PAGES_BASE = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
+const rawBase = import.meta.env.BASE_URL || "/";
+const PAGES_BASE = (typeof window === "undefined"
+  ? rawBase
+  : new URL(rawBase, window.location.href).pathname).replace(/\/$/, "");
 const pageUrl = (path: string) => `${PAGES_BASE}${path}`;
 
 export function LandingPageFrame({ className = "", customization, sourceUrl, srcDoc, style, title }: LandingPageFrameProps) {

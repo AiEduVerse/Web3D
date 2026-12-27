@@ -8,7 +8,9 @@
     <script>
       (function () {
         var parts = location.pathname.split("/").filter(Boolean);
-        var base = parts.length ? "/" + parts[0] + "/" : "/";
+        var marker = parts.lastIndexOf("showcase");
+        var depth = marker >= 0 ? marker + 1 : Math.min(1, parts.length);
+        var base = "/" + parts.slice(0, depth).join("/") + "/";
         var appPath = location.pathname.slice(base.length - 1) || "/";
         location.replace(base + "?p=" + encodeURIComponent(appPath + location.search + location.hash));
       })();

@@ -14,6 +14,7 @@ import type { ThemeMode, ThemePalette } from "../theme";
 
 type SidebarProps = {
   active: ReadyShader;
+  labActive: boolean;
   browseActive: boolean;
   installationActive: boolean;
   mcpActive: boolean;
@@ -22,6 +23,7 @@ type SidebarProps = {
   palette: ThemePalette;
   onSelect: (id: ReadyShader["id"]) => void;
   onBrowse: () => void;
+  onLab: () => void;
   onInstallation: () => void;
   onMcp: () => void;
   onPricing: () => void;
@@ -150,7 +152,7 @@ function SidebarCatalogSection({ label, shaders, active, installationActive, onS
   );
 }
 
-export function Sidebar({ active, browseActive, installationActive, mcpActive, open, theme, palette, onSelect, onBrowse, onInstallation, onMcp, onPricing, onSearch, onTheme }: SidebarProps) {
+export function Sidebar({ active, labActive, browseActive, installationActive, mcpActive, open, theme, palette, onSelect, onBrowse, onLab, onInstallation, onMcp, onPricing, onSearch, onTheme }: SidebarProps) {
   const [preview, setPreview] = useState<SidebarPreview | null>(null);
 
   const showPreview = (shader: ReadyShader, target: HTMLButtonElement) => {
@@ -192,6 +194,13 @@ export function Sidebar({ active, browseActive, installationActive, mcpActive, o
                 onClick={onBrowse}
               >
                 <span>Browse</span>
+              </button>
+              <button
+                className={`nav-link${labActive ? " active" : ""}`}
+                aria-current={labActive ? "page" : undefined}
+                onClick={onLab}
+              >
+                <span>Case Lab</span>
               </button>
               <button
                 className={`nav-link${installationActive ? " active" : ""}`}

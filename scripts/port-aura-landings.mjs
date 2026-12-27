@@ -23,7 +23,7 @@ const require = createRequire(import.meta.url);
 const sharp = require("/tmp/port/node_modules/sharp");
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const outRoot = join(root, "public", "landing-pages");
+const outRoot = join(root, "public", "showcase", "landing-pages");
 const work = "/tmp/port";
 
 function sha256(buf) {

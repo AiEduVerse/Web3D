@@ -6,8 +6,8 @@ import test from "node:test";
 import { createServer } from "vite";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const report = JSON.parse(await readFile(join(root, "public", "community-sync-report.json"), "utf8"));
-const sourceRegistry = JSON.parse(await readFile(join(root, "public", "source-code.json"), "utf8"));
+const report = JSON.parse(await readFile(join(root, "public", "showcase", "community-sync-report.json"), "utf8"));
+const sourceRegistry = JSON.parse(await readFile(join(root, "public", "showcase", "source-code.json"), "utf8"));
 const rendererStyles = await readFile(join(root, "src", "shaders", "community.css"));
 
 const vite = await createServer({ root, server: { middlewareMode: true }, appType: "custom", logLevel: "silent" });
@@ -89,13 +89,13 @@ test("all Community parents include their implementation source", () => {
       for (const file of component.files) {
         assert.ok(
           file.path.startsWith("src/shaders/")
-            || file.path.startsWith("public/")
+            || file.path.startsWith("public/showcase/")
             || file.path === "scripts/generate-landscape.mjs",
           `${component.id} includes an unexpected source path`,
         );
       }
       for (const path of component.sharedFilePaths) {
-        assert.ok(path.startsWith("src/shaders/") || path.startsWith("public/"));
+        assert.ok(path.startsWith("src/shaders/") || path.startsWith("public/showcase/"));
       }
   }
 });
@@ -144,10 +144,10 @@ test("the main Community renderer styles are present without Pro or Beta selecto
 
 test("Community iframe renderers include their public runtime documents", async () => {
   for (const [id, path, signature] of [
-    ["hypnotic-loops", "public/hypnotic-loops.html", "Hypnotic Loops — LINES / DOTS / RAYS / TYPE"],
-    ["japanese-tower", "public/japanese-tower.html", "<title>Country Towers Landscape</title>"],
-    ["landscape", "public/landscape.html", "<title>Landscape — Time & Weather</title>"],
-    ["spark-badge", "public/spark-badge.html", "<title>Spark Badge — credential in rain</title>"],
+    ["hypnotic-loops", "public/showcase/hypnotic-loops.html", "Hypnotic Loops — LINES / DOTS / RAYS / TYPE"],
+    ["japanese-tower", "public/showcase/japanese-tower.html", "<title>Country Towers Landscape</title>"],
+    ["landscape", "public/showcase/landscape.html", "<title>Landscape — Time & Weather</title>"],
+    ["spark-badge", "public/showcase/spark-badge.html", "<title>Spark Badge — credential in rain</title>"],
   ]) {
     if (!visible.some((shader) => shader.id === id)) continue;
     const source = await readFile(join(root, path), "utf8");
@@ -241,5 +241,5 @@ test("the public shell keeps the main UI but has no auth or private catalog runt
   assert.match(browse, /className="browse-controls-row"/);
   assert.match(browseSortStyles, /\.browse-sort-toggle button\[aria-pressed="true"\]/);
   assert.match(upgrade, /https:\/\/threeui\.com\/pricing/);
-  assert.match(viteConfig, /base:\s*process\.env\.PAGES_BASE\s*\|\|\s*["']\/["']/);
+  assert.match(viteConfig, /base:\s*process\.env\.PAGES_BASE\s*\|\|\s*["']\.\/["']/);
 });

@@ -1,6 +1,8 @@
 import { Suspense, useEffect, useState } from "react";
 import { BrandMark } from "./components/BrandMark";
 import { BrowsePage } from "./components/BrowsePage";
+import { CaseLab } from "./components/CaseLab";
+import { CasePreview } from "./components/CasePreview";
 import { InstallationDocumentation } from "./components/InstallationDocumentation";
 import { MainContentFooter } from "./components/MainContentFooter";
 import { McpDocumentation } from "./components/McpDocumentation";
@@ -36,13 +38,14 @@ import {
   type ThemePalette,
 } from "./theme";
 
-type AppPage = "shader" | "browse" | "installation" | "mcp" | "not-found";
+type AppPage = "shader" | "browse" | "lab" | "preview" | "installation" | "mcp" | "not-found";
 
 type RouteState = {
   active: ReadyShader;
   activeVariantId?: string;
   browseCategory?: ReadyShader["category"];
   browseTag?: string;
+  previewId?: string;
   routedVariantId?: string;
   page: AppPage;
   canonicalPath: string;
@@ -56,6 +59,7 @@ type ResolvedRoute = {
   canonicalPath: string;
   shader?: ReadyShader;
   variantId?: string;
+  previewId?: string;
   legacy?: boolean;
 };
 
@@ -73,6 +77,7 @@ function routeStateFromUrl(): RouteState {
     activeVariantId,
     browseCategory: route.browseCategory,
     browseTag: route.browseTag,
+    previewId: route.previewId,
     routedVariantId,
     page: route.page === "oauth-consent" || route.page === "pricing" ? "not-found" : route.page as AppPage,
     canonicalPath: route.canonicalPath,
@@ -179,6 +184,12 @@ function ThreeUIApp() {
       canonicalPath: path,
     });
     window.history.pushState({}, "", navigationUrl(path));
+  };
+
+  const selectLab = () => {
+    setRouteState((current) => ({ ...current, page: "lab", canonicalPath: STATIC_ROUTE_PATHS.lab }));
+    setSidebarOpen(false);
+    window.history.pushState({}, "", navigationUrl(STATIC_ROUTE_PATHS.lab));
   };
 
   const selectInstallation = () => {
@@ -347,6 +358,7 @@ function ThreeUIApp() {
       <div className="app">
         <Sidebar
           active={active}
+          labActive={page === "lab"}
           browseActive={page === "browse"}
           installationActive={page === "installation"}
           mcpActive={page === "mcp"}
@@ -355,6 +367,7 @@ function ThreeUIApp() {
           palette={activePalette}
           onSelect={selectShader}
           onBrowse={selectBrowse}
+          onLab={selectLab}
           onInstallation={selectInstallation}
           onMcp={selectMcp}
           onPricing={selectPricing}
@@ -372,6 +385,10 @@ function ThreeUIApp() {
                 onSelect={selectShader}
                 onTagSelect={selectBrowseTag}
               />
+            ) : page === "lab" ? (
+              <CaseLab />
+            ) : page === "preview" ? (
+              <CasePreview id={routeState.previewId ?? ""} />
             ) : page === "installation" ? (
               <InstallationDocumentation onPricing={selectPricing} onSelect={selectShader} />
             ) : page === "mcp" ? (

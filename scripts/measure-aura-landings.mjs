@@ -10,11 +10,11 @@ const outDir = join(root, "assets", "aura-port-evidence");
 mkdirSync(outDir, { recursive: true });
 
 const pages = [
-  { id: "redwing-landing-page", route: "/landing-pages/redwing/", label: "Red Wing", dir: "public/landing-pages/redwing" },
-  { id: "mosey-landing-page", route: "/landing-pages/mosey/", label: "Mosey", dir: "public/landing-pages/mosey" },
-  { id: "azura-yacht-landing-page", route: "/landing-pages/azura-yacht.html", label: "Azura Yacht", file: "public/landing-pages/azura-yacht.html" },
-  { id: "vanta-landing-page", route: "/landing-pages/vanta-designed.html", label: "VANTA", file: "public/landing-pages/vanta-designed.html" },
-  { id: "emberfall-landing-page", route: "/landing-pages/emberfall/", label: "Emberfall", dir: "public/landing-pages/emberfall" },
+  { id: "redwing-landing-page", route: "/landing-pages/redwing/", label: "Red Wing", dir: "public/showcase/landing-pages/redwing" },
+  { id: "mosey-landing-page", route: "/landing-pages/mosey/", label: "Mosey", dir: "public/showcase/landing-pages/mosey" },
+  { id: "azura-yacht-landing-page", route: "/landing-pages/azura-yacht.html", label: "Azura Yacht", file: "public/showcase/landing-pages/azura-yacht.html" },
+  { id: "vanta-landing-page", route: "/landing-pages/vanta-designed.html", label: "VANTA", file: "public/showcase/landing-pages/vanta-designed.html" },
+  { id: "emberfall-landing-page", route: "/landing-pages/emberfall/", label: "Emberfall", dir: "public/showcase/landing-pages/emberfall" },
 ];
 
 async function packagedBytes(page) {

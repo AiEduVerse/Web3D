@@ -60,7 +60,7 @@ function parseArguments(argv) {
 async function main() {
   const options = parseArguments(process.argv.slice(2));
   const beforeReport = JSON.parse(await readFile(options.before, "utf8"));
-  const afterReport = JSON.parse(await readFile(resolve(options.root, "public/community-sync-report.json"), "utf8"));
+  const afterReport = JSON.parse(await readFile(resolve(options.root, "public/showcase/community-sync-report.json"), "utf8"));
   const packagePath = resolve(options.root, "package.json");
   const lockPath = resolve(options.root, "package-lock.json");
   const packageJson = JSON.parse(await readFile(packagePath, "utf8"));

@@ -130,7 +130,7 @@ export function BrowsePage({ activeCategory, activeTag, onCategorySelect, onSele
                 <a
                   key={category}
                   aria-current={isActive ? "page" : undefined}
-                  href={href}
+                  href={appHref(href)}
                   title={isActive ? "Show all categories" : `Filter by ${category}`}
                   onClick={(event) => {
                     event.preventDefault();

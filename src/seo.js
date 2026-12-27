@@ -85,7 +85,10 @@ export function buildRouteSeo(route, origin, catalog = [], mediaOptions) {
   let image = defaultImage;
   let structuredData;
 
-  if (route.page === "installation") {
+  if (route.page === "lab") {
+    title = brandedTitle("Case Lab — Learn by Remixing Real Showcase Cases");
+    description = "Edit real ThreeUI Showcase case source in the browser and see live results. Practice by rewriting HTML, Canvas, and shader effects line by line.";
+  } else if (route.page === "installation") {
     title = brandedTitle("Install ThreeUI for React");
     description = "Install @designcodeio/threeui, add the shared styles, check peer requirements, and verify your first interactive Three.js component.";
     structuredData = {
